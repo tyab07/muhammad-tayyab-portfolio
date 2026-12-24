@@ -1,0 +1,11 @@
+WhatsApp*.jpeg
+.agents
+.aws
+.codex
+.astro
+dist
+node_modules
+.env*
+*.log
+
+portrait-notes.md

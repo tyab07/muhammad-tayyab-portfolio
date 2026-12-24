@@ -1,0 +1,135 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import ArrowUp from '@lucide/astro/icons/arrow-up';
+import Menu from '@lucide/astro/icons/menu';
+import X from '@lucide/astro/icons/x';
+import Moon from '@lucide/astro/icons/moon';
+import Sun from '@lucide/astro/icons/sun';
+import Copy from '@lucide/astro/icons/copy';
+import Check from '@lucide/astro/icons/check';
+import { github, linkedin, email, resume } from '../data';
+import '../styles/site.css';
+import font from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import { getImage } from 'astro:assets';
+import portrait from '../assets/muhammad-tayyab.png';
+const {project} = Astro.props;
+const title = project ? project.name + ' | Muhammad Tayyab' : 'Muhammad Tayyab | Backend & AI Engineer in Faisalabad, Pakistan';
+const description = project?.summary ?? 'Muhammad Tayyab builds Python and .NET APIs, AI agents and RAG systems. Explore his engineering projects, experience at PrimeHRMS and work at FAST-NUCES.';
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+const photo = await getImage({src:portrait,width:900,format:'png'});
+const image = Astro.site && new URL(photo.src,Astro.site).href;
+const author = {
+  '@type':'Person', name:'Muhammad Tayyab', alternateName:'tyab07', jobTitle:'Backend & AI Engineer',
+  url:Astro.site?.href, sameAs:[github,linkedin], image,
+  knowsAbout:['Python','ASP.NET Core','Retrieval-augmented generation','AI agents','REST APIs'],
+  address:{'@type':'PostalAddress', addressLocality:'Faisalabad',addressCountry:'PK'},
+  affiliation:{'@type':'CollegeOrUniversity',name:'FAST National University of Computer and Emerging Sciences'}
+};
+const schema = {'@context':'https://schema.org', name:title,description,url:canonical,
+  ...(project ? {'@type':'TechArticle',author,about:{'@type':'SoftwareSourceCode',name:project.name,codeRepository:github+'/'+project.links[0][1]}} : {'@type':'ProfilePage',mainEntity:author})};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preload" as="font" href={font} type="font/woff2" crossorigin="anonymous" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="author" content="Muhammad Tayyab" />
+  <link rel="icon" href="/mt.svg" type="image/svg+xml" />
+  {canonical && <link rel="canonical" href={canonical} />}
+  <meta property="og:type" content={project?'article':'profile'} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  {canonical && <meta property="og:url" content={canonical}/>}
+  {image && <meta property="og:image" content={image}/>}
+  <meta property="og:image:alt" content="Portrait of Muhammad Tayyab" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+  <script is:inline>
+    try {document.documentElement.classList.toggle('dark', localStorage.theme==='dark')} catch {}
+  </script>
+</head>
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a href="/#home" class="brand" aria-label="Muhammad Tayyab home">
+        <svg width="65" height="38" viewBox="0 0 68 38" fill="currentColor" aria-hidden="true">
+          <path d="M1 34V4h8l9 15 9-15h34v7H45v23h-8V11h-3v23h-8V20l-8 13-9-13v14Z"/>
+          <circle cx="56" cy="29.5" r="4.7" fill="var(--accent)" />
+        </svg>
+      </a>
+      <nav aria-label="Main navigation" id="navigation">
+        {['Home','Projects','Experience','About'].map(name=>
+          <a href={'/#'+name.toLowerCase()} aria-current={name===(project?'Projects':'Home')?'location':undefined}>{name}</a>
+        )}
+      </nav>
+      <div class="tools">
+        <button class="theme icon" aria-label="Dark mode"><Moon size={21}/><Sun size={22}/></button>
+        <a class="btn solid talk" href="#contact">Let’s talk <ArrowUpRight size={18}/></a>
+        <button class="toggle icon" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation"><Menu/><X/></button>
+      </div>
+    </div>
+  </header>
+  <main id="main"><slot/></main>
+  <footer id="contact"><div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2>Let’s talk<span>.</span></h2>
+    <p>Open to internships now and full-time engineering roles in 2027.</p>
+    <div class="address">
+      <a href={'mailto:'+email}>{email} <ArrowUpRight /></a>
+      <clipboard-copy value={email} class="icon" aria-label="Copy email address" title="Copy email address"><Copy size={19}/><Check size={19}/></clipboard-copy>
+      <span role="status"></span>
+    </div>
+    <div class="footlinks">
+      <a href={github}>GitHub <ArrowUpRight/></a>
+      <a href={linkedin}>LinkedIn <ArrowUpRight/></a>
+      <a href={resume} target="_blank" rel="noopener">Resume <ArrowUpRight/></a>
+      <a href="#home" aria-label="Back to top"><ArrowUp/></a>
+    </div>
+  </div></footer>
+  <script>
+    import '@github/clipboard-copy-element';
+    const root = document.documentElement;
+    const theme = document.querySelector('.theme')!;
+    theme.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+    theme.addEventListener('click',()=>{
+      const dark = root.classList.toggle('dark');
+      theme.setAttribute('aria-pressed',String(dark));
+      try { localStorage.theme=dark?'dark':'light' } catch {}
+    });
+    const toggle = document.querySelector<HTMLButtonElement>('.toggle')!;
+    const nav = document.querySelector('nav')!;
+    const setMenu = (open:boolean)=>{
+      nav.classList.toggle('open',open);
+      toggle.setAttribute('aria-expanded',String(open));
+    };
+    toggle.onclick=()=>setMenu(!nav.classList.contains('open'));
+    document.addEventListener('click',e=>{if (!toggle.contains(e.target as Node)) setMenu(false)});
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape' && nav.classList.contains('open')) {setMenu(false); toggle.focus()}
+    });
+    document.addEventListener('focusin',e=>{if (!(e.target as Element).closest('header')) setMenu(false)});
+    const links = Array.from(nav.querySelectorAll('a'));
+    if(location.pathname==='/'){
+      const sections = links.map(a=>document.querySelector(a.hash)!);
+      function update(){
+        let active=0;
+        sections.forEach((s,i)=>{if(s.getBoundingClientRect().top < innerHeight*.36) active=i});
+        links.forEach((a,i)=>{if(i===active) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current')});
+      }
+      update();
+      window.addEventListener('scroll',update,{passive:true});
+    }
+    const copy = document.querySelector('clipboard-copy')!;
+    const status = document.querySelector('[role=status]')!;
+    let timer:number;
+    copy.addEventListener('clipboard-copy',()=>{
+      copy.classList.add('done'); status.textContent='Copied!';
+      clearTimeout(timer);
+      timer=window.setTimeout(()=>{copy.classList.remove('done'); status.textContent=''},2000);
+    });
+  </script>
+</body></html>

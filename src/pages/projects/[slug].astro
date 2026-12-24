@@ -1,0 +1,24 @@
+---
+import Layout from '../../components/Layout.astro';
+import { github, projects } from '../../data';
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+export function getStaticPaths(){
+  return projects.map((project,i)=>({params:{slug:project.slug},props:{project,next:projects[(i+1)%projects.length]}}))
+}
+const {project,next} = Astro.props;
+---
+<Layout project={project}>
+  <article class="wrap case">
+    <a class="textlink" href="/#projects"><ArrowLeft size={17}/> All projects</a>
+    <div class="eyebrow">{project.category} · {project.year}</div>
+    <h1>{project.name}<span>.</span></h1>
+    <p class="abstract">{project.summary}</p>
+    <div class="tags">{project.stack.map(t=><span>{t}</span>)}</div>
+    <h2>{project.question}</h2>
+    {project.body.map(p=><p>{p}</p>)}
+    <div class="actions">{project.links.map(([label,repo])=><a href={github+'/'+repo} target="_blank" rel="noopener" class="btn solid">{label} <ArrowUpRight size={18}/></a>)}</div>
+    <a class="next textlink" href={'/projects/'+next.slug+'/'}>Next project · {next.name} <ArrowRight size={20}/></a>
+  </article>
+</Layout>

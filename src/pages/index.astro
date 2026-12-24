@@ -1,0 +1,91 @@
+---
+import Layout from '../components/Layout.astro';
+import Portrait from '../components/Portrait.astro';
+import ArrowDown from '@lucide/astro/icons/arrow-down';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Download from '@lucide/astro/icons/download';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Bot from '@lucide/astro/icons/bot';
+import BookOpenText from '@lucide/astro/icons/book-open-text';
+import KeyRound from '@lucide/astro/icons/key-round';
+import ChartNoAxesCombined from '@lucide/astro/icons/chart-no-axes-combined';
+import Network from '@lucide/astro/icons/network';
+import { siGithub, siPython, siDotnet, siFastapi, siReact, siMongodb, siDocker, siPytorch } from 'simple-icons';
+import {projects, github, linkedin, resume, experience} from '../data';
+const icons=[KeyRound,ChartNoAxesCombined,Network];
+---
+<Layout>
+  <section class="hero wrap" aria-label="Introduction">
+    <div class="intro">
+      <div class="status"><i></i>Available for internships</div>
+      <h1>Muhammad<br/>Tayyab<span>.</span></h1>
+      <p class="role">Backend &amp; AI Engineer</p>
+      <p class="lead">I build backend systems, AI agents, and search tools with Python, .NET, and large language models.</p>
+      <div class="actions">
+        <a href="#projects" class="btn solid">View projects <ArrowDown size={18}/></a>
+        <a href={resume} class="btn outline" download>Resume <Download size={17}/></a>
+        <div class="social">
+          <a href={github} aria-label="GitHub profile" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d={siGithub.path}/></svg></a>
+          <a href={linkedin} aria-label="LinkedIn profile" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor"><path fill-rule="evenodd" d="M2.6 1h18.8Q23 1 23 2.6v18.8q0 1.6-1.6 1.6H2.6Q1 23 1 21.4V2.6Q1 1 2.6 1ZM4.3 9.3v10.4h3.2V9.3ZM5.9 4a1.9 1.9 0 1 0 .01 3.8A1.9 1.9 0 0 0 5.9 4Zm4 5.3v10.4h3.2v-5.1q0-2.7 1.9-2.7t1.7 2.7v5.1H20v-5.9q0-4.8-3.8-4.8-2.2 0-3.2 1.8V9.3Z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <Portrait/>
+  </section>
+  <div class="stack wrap" aria-label="Technologies">
+    {[siPython,siDotnet,siFastapi,siPytorch,siReact,siMongodb,siDocker].map(icon=>
+      <div style={'--brand:#'+icon.hex} class={icon.slug}>
+        <svg viewBox={icon===siDotnet?'0 6 24 12':'0 0 24 24'} fill="currentColor" aria-hidden="true"><path d={icon.path}/></svg>
+        <span>{icon.title}</span>
+      </div>
+    )}
+  </div>
+  <section id="projects" class="wrap block">
+    <div class="sectionhead"><h2>Selected projects<span>.</span></h2><a class="textlink" href={github+'?tab=repositories'}>All repositories <ArrowUpRight size={18}/></a></div>
+    <div class="featured">
+      {projects.slice(0,2).map((item,i)=>
+        <a class="feature" href={'/projects/'+item.slug+'/'}>
+          <div class:list={['preview',item.slug]} aria-hidden="true">
+            {i===0 ? <div class="screen">
+              <div class="appname"><Bot/>HR Assistant</div>
+              <div class="prompt">Apply for two days of leave from Monday.</div>
+              <div class="reply">What type of leave would you like to take?</div>
+              <div class="choices"><span>Annual leave</span><span>Sick leave</span></div>
+            </div> : <div class="screen">
+              <div class="appname"><BookOpenText/> FAST_RAGger</div>
+              <div class="query">What do I need to apply for BS Software Engineering? <ArrowRight size={18}/></div>
+              <div class="source">Admissions guide</div>
+              <div class="source">Eligibility criteria</div>
+            </div>}
+          </div>
+          <div class="featuretitle"><h3>{item.name}</h3><ArrowUpRight/></div>
+          <p>{item.summary}</p>
+          <div class="tags">{item.stack.map(t=><span>{t}</span>)}</div>
+        </a>
+      )}
+    </div>
+    {projects.slice(2).map((item,i)=>{
+      const Icon=icons[i];
+      return <a class="projectrow" href={'/projects/'+item.slug+'/'}>
+        <Icon/><h3>{item.name}</h3><span>{item.category}</span><ArrowUpRight/>
+      </a>
+    })}
+  </section>
+  <section id="experience" class="wrap block">
+    <h2>Experience<span>.</span></h2>
+    {experience.map(([dates,title,work,copy])=>
+      <article class="job">
+        <div class="dates">{dates}</div>
+        <div><h3>{title}</h3><strong>{work}</strong></div>
+        <p>{copy}</p>
+      </article>
+    )}
+  </section>
+  <section id="about" class="wrap block split">
+    <h2>About me<span>.</span></h2>
+    <div><p>I’m Muhammad, a final-year Software Engineering student at FAST-NUCES in Faisalabad, Pakistan. I like working on the part of a product that turns a person’s request into something the software can act on.</p>
+      <p>That’s what drew me to AI agents. For my HR assistant, the interesting problem was deciding when to ask a follow-up question and when the system had enough information to act.</p>
+      <div class="degree"><h3>BS Software Engineering</h3>FAST-NUCES · Chiniot-Faisalabad Campus<p>Class of 2027 · Dean’s List, 6th semester</p></div>
+    </div>
+  </section>
+</Layout>

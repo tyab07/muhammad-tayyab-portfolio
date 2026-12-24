@@ -1,0 +1,12 @@
+node_modules/
+.astro/
+dist/
+.env*
+*.log
+WhatsApp*.jpeg
+.vercel/
+.agents/
+.aws/
+.codex/
+
+portrait-notes.md
