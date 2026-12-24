@@ -37,6 +37,7 @@ const schema = {'@context':'https://schema.org', name:title,description,url:cano
   <title>{title}</title>
   <meta name="description" content={description} />
   <meta name="author" content="Muhammad Tayyab" />
+  {Astro.url.pathname === '/' && <meta name="google-site-verification" content="9Qt6aTs-8ZtLh28qtntwitZWv4FnF-bO49KoWDuknzA" />}
   <link rel="icon" href="/mt.svg" type="image/svg+xml" />
   {canonical && <link rel="canonical" href={canonical} />}
   <meta property="og:type" content={project?'article':'profile'} />
