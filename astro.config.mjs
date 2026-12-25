@@ -7,7 +7,9 @@ const site = process.env.SITE_URL ||
 
 export default defineConfig({
   site: site || undefined,
-  integrations: site ? [sitemap()] : [],
+  integrations: site ? [sitemap({
+    customPages: [new URL('/Muhammad-Tayyab-Resume.pdf', site).href],
+  })] : [],
   devToolbar: {enabled: false},
   trailingSlash: 'always',
 });
