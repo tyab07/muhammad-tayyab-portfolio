@@ -10,14 +10,11 @@ import Check from '@lucide/astro/icons/check';
 import { github, linkedin, email, resume } from '../data';
 import '../styles/site.css';
 import font from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import { getImage } from 'astro:assets';
-import portrait from '../assets/muhammad-tayyab.png';
 const {project} = Astro.props;
 const title = project ? project.name + ' | Muhammad Tayyab' : 'Muhammad Tayyab | Backend & AI Engineer in Faisalabad, Pakistan';
 const description = project?.summary ?? 'Muhammad Tayyab builds Python and .NET APIs, AI agents and RAG systems. Explore his engineering projects, experience at PrimeHRMS and work at FAST-NUCES.';
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
-const photo = await getImage({src:portrait,width:900,format:'png'});
-const image = Astro.site && new URL(photo.src,Astro.site).href;
+const image = Astro.site && new URL('/muhammad-tayyab.png',Astro.site).href;
 const author = {
   '@type':'Person', name:'Muhammad Tayyab', alternateName:'tyab07', jobTitle:'Backend & AI Engineer',
   url:Astro.site?.href, sameAs:[github,linkedin], image,
@@ -26,7 +23,10 @@ const author = {
   affiliation:{'@type':'CollegeOrUniversity',name:'FAST National University of Computer and Emerging Sciences'}
 };
 const schema = {'@context':'https://schema.org', name:title,description,url:canonical,
-  ...(project ? {'@type':'TechArticle',author,about:{'@type':'SoftwareSourceCode',name:project.name,codeRepository:github+'/'+project.links[0][1]}} : {'@type':'ProfilePage',mainEntity:author})};
+  ...(project ? {'@type':'TechArticle',author,about:{'@type':'SoftwareSourceCode',name:project.name,codeRepository:github+'/'+project.links[0][1]}} : {
+    '@type':'ProfilePage', mainEntity:author,
+    primaryImageOfPage: {'@type':'ImageObject',contentUrl:image,name:'Muhammad Tayyab, Backend & AI Engineer in Faisalabad, Pakistan'}
+  })};
 ---
 <!doctype html>
 <html lang="en">
@@ -37,6 +37,7 @@ const schema = {'@context':'https://schema.org', name:title,description,url:cano
   <title>{title}</title>
   <meta name="description" content={description} />
   <meta name="author" content="Muhammad Tayyab" />
+  <meta name="robots" content="max-image-preview:large" />
   {Astro.url.pathname === '/' && <meta name="google-site-verification" content="9Qt6aTs-8ZtLh28qtntwitZWv4FnF-bO49KoWDuknzA" />}
   <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="/favicon.png" />

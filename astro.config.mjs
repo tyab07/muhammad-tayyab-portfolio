@@ -9,6 +9,10 @@ export default defineConfig({
   site: site || undefined,
   integrations: site ? [sitemap({
     customPages: [new URL('/Muhammad-Tayyab-Resume.pdf', site).href],
+    serialize(item) {
+      if (new URL(item.url).pathname !== '/') return item;
+      return { ...item, img: [{ url: new URL('/muhammad-tayyab.png', site).href }] };
+    },
   })] : [],
   devToolbar: {enabled: false},
   trailingSlash: 'always',
