@@ -10,23 +10,40 @@ import Check from '@lucide/astro/icons/check';
 import { github, linkedin, email, resume } from '../data';
 import '../styles/site.css';
 import font from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-const {project} = Astro.props;
-const title = project ? project.name + ' | Muhammad Tayyab' : 'Muhammad Tayyab | Backend & AI Engineer in Faisalabad, Pakistan';
-const description = project?.summary ?? 'Muhammad Tayyab builds Python and .NET APIs, AI agents and RAG systems. Explore his engineering projects, experience at PrimeHRMS and work at FAST-NUCES.';
+const {project, note} = Astro.props;
+const home = !project && !note;
+const siteName = 'Muhammad Tayyab';
+const siteId = Astro.site && new URL('/#website', Astro.site).href;
+const title = note ? note.title + ' | Muhammad Tayyab' : project ? project.seoTitle + ' | Muhammad Tayyab' : 'Muhammad Tayyab | Backend & AI Engineer in Faisalabad, Pakistan';
+const description = note?.description ?? project?.summary ?? 'Muhammad Tayyab builds Python and .NET APIs, AI agents and RAG systems. Explore his engineering projects, experience at PrimeHRMS and work at FAST-NUCES.';
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
 const image = Astro.site && new URL('/muhammad-tayyab.png',Astro.site).href;
 const author = {
-  '@type':'Person', name:'Muhammad Tayyab', alternateName:'tyab07', jobTitle:'Backend & AI Engineer',
+  '@type':'Person', '@id':Astro.site && new URL('/#muhammad-tayyab',Astro.site).href, name:'Muhammad Tayyab', alternateName:'tyab07', jobTitle:'Backend & AI Engineer',
   url:Astro.site?.href, sameAs:[github,linkedin], image,
   knowsAbout:['Python','ASP.NET Core','Retrieval-augmented generation','AI agents','REST APIs'],
   address:{'@type':'PostalAddress', addressLocality:'Faisalabad',addressCountry:'PK'},
   affiliation:{'@type':'CollegeOrUniversity',name:'FAST National University of Computer and Emerging Sciences'}
 };
-const schema = {'@context':'https://schema.org', name:title,description,url:canonical,
-  ...(project ? {'@type':'TechArticle',author,about:{'@type':'SoftwareSourceCode',name:project.name,codeRepository:github+'/'+project.links[0][1]}} : {
+const website = {
+  '@context':'https://schema.org', '@type':'WebSite', '@id':siteId,
+  name:siteName, alternateName:'Muhammad Tayyab Portfolio', url:Astro.site?.href,
+  inLanguage:'en'
+};
+const schema = {
+  '@context':'https://schema.org', name:title, description, url:canonical,
+  inLanguage:'en', isPartOf:siteId ? {'@id':siteId} : undefined,
+  ...(home ? {
     '@type':'ProfilePage', mainEntity:author,
     primaryImageOfPage: {'@type':'ImageObject',contentUrl:image,name:'Muhammad Tayyab, Backend & AI Engineer in Faisalabad, Pakistan'}
-  })};
+  } : {
+    '@type':'TechArticle', author, headline:note?.title ?? project.name,
+    mainEntityOfPage:canonical,
+    about:project ? project.links.map(([label,repo]: string[]) => ({
+      '@type':'SoftwareSourceCode', name:project.name+' · '+label, codeRepository:github+'/'+repo
+    })) : undefined
+  })
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -42,7 +59,11 @@ const schema = {'@context':'https://schema.org', name:title,description,url:cano
   <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="/favicon.png" />
   {canonical && <link rel="canonical" href={canonical} />}
-  <meta property="og:type" content={project?'article':'profile'} />
+  <meta property="og:type" content={home?'profile':'article'} />
+  <meta property="og:site_name" content={siteName} />
+  <link rel="me" href={github} />
+  <link rel="me" href={linkedin} />
+  {home && <script type="application/ld+json" set:html={JSON.stringify(website)}></script>}
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   {canonical && <meta property="og:url" content={canonical}/>}
@@ -65,8 +86,8 @@ const schema = {'@context':'https://schema.org', name:title,description,url:cano
         </svg>
       </a>
       <nav aria-label="Main navigation" id="navigation">
-        {['Home','Projects','Experience','About'].map(name=>
-          <a href={'/#'+name.toLowerCase()} aria-current={name===(project?'Projects':'Home')?'location':undefined}>{name}</a>
+        {['Home','Projects','Writing','Experience','About'].map(name=>
+          <a href={'/#'+name.toLowerCase()} aria-current={name===(note?'Writing':project?'Projects':'Home')?'location':undefined}>{name}</a>
         )}
       </nav>
       <div class="tools">

@@ -196,3 +196,5 @@ clipboard-copy{border:1px solid var(--line)}
   :root{scroll-behavior:auto}
   *{transition:none!important}
 }
+.related{margin-top:28px;line-height:1.5;text-decoration:underline;text-underline-offset:4px;width:fit-content}
+@media(min-width:761px) and (max-width:1000px){nav{left:44%;gap:16px}}

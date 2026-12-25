@@ -1,4 +1,5 @@
 ---
+import { notes } from '../../notes';
 import Layout from '../../components/Layout.astro';
 import { github, projects } from '../../data';
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
@@ -8,6 +9,7 @@ export function getStaticPaths(){
   return projects.map((project,i)=>({params:{slug:project.slug},props:{project,next:projects[(i+1)%projects.length]}}))
 }
 const {project,next} = Astro.props;
+const note = notes.find(item => item.project === project.slug);
 ---
 <Layout project={project}>
   <article class="wrap case">
@@ -16,9 +18,24 @@ const {project,next} = Astro.props;
     <h1>{project.name}<span>.</span></h1>
     <p class="abstract">{project.summary}</p>
     <div class="tags">{project.stack.map(t=><span>{t}</span>)}</div>
+    <a class="textlink related" href="/#about" rel="author">By Muhammad Tayyab</a>
     <h2>{project.question}</h2>
     {project.body.map(p=><p>{p}</p>)}
+    <ol aria-label="Project workflow">
+      {project.flow.map(step => <li>{step}</li>)}
+    </ol>
+    <p>{project.detail}</p>
+    {note && <a class="textlink related" href={'/notes/'+note.slug+'/'}>{note.title} <ArrowRight size={18}/></a>}
     <div class="actions">{project.links.map(([label,repo])=><a href={github+'/'+repo} target="_blank" rel="noopener" class="btn solid">{label} <ArrowUpRight size={18}/></a>)}</div>
     <a class="next textlink" href={'/projects/'+next.slug+'/'}>Next project · {next.name} <ArrowRight size={20}/></a>
   </article>
 </Layout>
+<style>
+  ol {display:flex;gap:30px;padding:0;list-style:none;margin:36px 0}
+  li {flex:1;position:relative;display:grid;place-items:center;text-align:center;font:500 14px var(--mono);padding:18px 10px;border:1px solid var(--line);border-radius:12px}
+  li+li::before {content:"→";position:absolute;right:100%;width:30px;color:var(--accent);font-size:20px}
+  @media(max-width:610px){
+    ol {flex-direction:column}
+    li+li::before {content:"↓";right:calc(50% - 15px);bottom:100%;height:30px}
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+import Layout from '../../components/Layout.astro';
+import { notes } from '../../notes';
+import { projects } from '../../data';
+export function getStaticPaths() {
+  return notes.map(note => ({params: {slug: note.slug}, props: {note}}));
+}
+const { note } = Astro.props;
+const project = projects.find(item => item.slug === note.project)!;
+---
+<Layout note={note}>
+  <article class="wrap case">
+    <a class="textlink" href="/#writing">← Engineering notes</a>
+    <div class="eyebrow">{project.category} · <a href="/#about" rel="author">Muhammad Tayyab</a></div>
+    <h1>{note.title}</h1>
+    <p class="abstract">{note.description}</p>
+    {note.sections.map(([heading,...paragraphs]) => <section>
+      <h2>{heading}</h2>
+      {paragraphs.map(paragraph => <p>{paragraph}</p>)}
+    </section>)}
+    <a class="textlink related" href={'/projects/'+project.slug+'/'}>Explore {project.name} →</a>
+  </article>
+</Layout>

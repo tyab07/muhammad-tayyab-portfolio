@@ -1,4 +1,5 @@
 ---
+import {notes} from '../notes';
 import Layout from '../components/Layout.astro';
 import Portrait from '../components/Portrait.astro';
 import ArrowDown from '@lucide/astro/icons/arrow-down';
@@ -71,6 +72,12 @@ const icons=[KeyRound,ChartNoAxesCombined,Network];
       </a>
     })}
   </section>
+  <section id="writing" class="wrap block">
+    <h2>Engineering notes<span>.</span></h2>
+    {notes.map(note => <a class="note" href={'/notes/'+note.slug+'/'}>
+      <div><h3>{note.title}</h3><p>{note.description}</p></div><ArrowUpRight/>
+    </a>)}
+  </section>
   <section id="experience" class="wrap block">
     <h2>Experience<span>.</span></h2>
     {experience.map(([dates,title,work,copy])=>
@@ -83,7 +90,7 @@ const icons=[KeyRound,ChartNoAxesCombined,Network];
   </section>
   <section id="about" class="wrap block split">
     <h2>About me<span>.</span></h2>
-    <div><p>I’m Muhammad, a final-year Software Engineering student at FAST-NUCES in Faisalabad, Pakistan. I like working on the part of a product that turns a person’s request into something the software can act on.</p>
+    <div><p>I’m Muhammad Tayyab, a final-year Software Engineering student at FAST-NUCES in Faisalabad, Pakistan. I like working on the part of a product that turns a person’s request into something the software can act on.</p>
       <p>That’s what drew me to AI agents. For my HR assistant, the interesting problem was deciding when to ask a follow-up question and when the system had enough information to act.</p>
       <div class="degree"><h3>BS Software Engineering</h3>FAST-NUCES · Chiniot-Faisalabad Campus<p>Class of 2027 · Dean’s List, 6th semester</p></div>
       <a class="textlink resume-link" href={resume} target="_blank" rel="noopener">
@@ -93,5 +100,10 @@ const icons=[KeyRound,ChartNoAxesCombined,Network];
   </section>
 </Layout>
 <style>
+  .note {display:flex;justify-content:space-between;gap:22px;padding:32px 0;border-top:1px solid var(--line)}
+  .note:hover h3 {color:var(--accent)}
+  .note p {max-width:68ch;margin-top:10px}
+  .note h3 {line-height:1.3}
+
   .resume-link { margin-top: 24px; width: fit-content; text-decoration: underline; text-underline-offset: 4px; }
 </style>

@@ -5,7 +5,10 @@ export const resume = '/Muhammad-Tayyab-Resume.pdf';
 
 export const projects = [
   {
-    slug:'agentic-hrms', name:'Agentic HRMS', year:'2026',
+    slug:'agentic-hrms', seoTitle:'Agentic HRMS with ASP.NET Core',
+    flow:['Leave request', 'Field extraction', 'Application rules'],
+    detail:'A request for two days gives a duration. The employee still needs to choose the leave type. Only the completed request goes through the shared validation path.',
+    name:'Agentic HRMS', year:'2026',
     category:'AI agents', stack:['C#', 'ASP.NET Core', 'LLM tool calling'],
     summary:'An HR assistant that turns a plain-language request into a validated action, using the same rules as the web app.',
     question:'What happens when a leave request is incomplete?',
@@ -17,7 +20,10 @@ export const projects = [
     links:[['HRMS backend','HRMS-CleanArchitecture']],
   },
   {
-    slug:'fast-ragger', name:'FAST_RAGger', year:'2025 – Present',
+    slug:'fast-ragger', seoTitle:'FAST_RAGger campus search with Python and ChromaDB',
+    flow:['Student question', 'ChromaDB search', 'Grounded answer'],
+    detail:'A search for “what do I need to apply?” should retrieve the relevant eligibility section. Inspecting the passages first helps separate a retrieval error from a poorly worded answer.',
+    name:'FAST_RAGger', year:'2025 – Present',
     category:'Retrieval systems', stack:['Python','FastAPI','ChromaDB','React'],
     summary:'A campus assistant that searches university documents to answer questions about admissions, courses, and student life at FAST.',
     question:'How do you find an answer when the wording is different?',
@@ -29,7 +35,10 @@ export const projects = [
     links:[['Python backend','Fast_RAGger_Backened'],['React frontend','Fast_RAGger']],
   },
   {
-    slug:'jwt-sessions', name:'JWT Session Manager', year:'2026',
+    slug:'jwt-sessions', seoTitle:'JWT refresh sessions in Express and MongoDB',
+    flow:['Sign in', 'Refresh session', 'Logout'],
+    detail:'Consider signing out just after receiving an access token. The session record prevents the next refresh. An endpoint that checks only the access token can still accept it until its one-minute lifetime ends.',
+    name:'JWT Session Manager', year:'2026',
     category:'Backend', stack:['Node.js','Express','MongoDB','JWT'],
     summary:'An authentication API with short-lived access tokens and server-side sessions that users can revoke at logout.',
     question:'How does logout stop a session from renewing?',
@@ -41,7 +50,10 @@ export const projects = [
     links:[['Authentication API','authentication_basics']],
   },
   {
-    slug:'nhanes', name:'NHANES Depression Prediction', year:'2025',
+    slug:'nhanes', seoTitle:'NHANES depression prediction with XGBoost and SHAP',
+    flow:['Survey sample', 'Model training', 'ROC AUC and SHAP'],
+    detail:'To compare the models directly, I would hold the participant set, features and test split fixed. I would apply resampling only to the training folds, then compare both models on the same untouched test examples.',
+    name:'NHANES Depression Prediction', year:'2025',
     category:'Machine learning', stack:['Python','XGBoost','scikit-learn','SHAP'],
     summary:'A replication study exploring how data preparation and ensemble models affect depression prediction on US health survey data.',
     question:'How much does the evaluation setup matter?',
@@ -53,7 +65,10 @@ export const projects = [
     links:[['Research code','data-science-project']],
   },
   {
-    slug:'campus-connect', name:'CampusConnect', year:'2026',
+    slug:'campus-connect', seoTitle:'CampusConnect messaging in C with TCP and UDP',
+    flow:['GTK3 client', 'Threaded server', 'Department inbox'],
+    detail:'Imagine a department goes quiet during a meeting. Silence in the chat gives no indication of whether the client is still connected. A periodic heartbeat lets the server track presence independently of chat traffic.',
+    name:'CampusConnect', year:'2026',
     category:'Systems', stack:['C','POSIX threads','TCP/UDP','GTK3'],
     summary:'A multithreaded messaging server and desktop client for campus departments, with live presence and broadcasts.',
     question:'Which messages need reliable delivery?',
