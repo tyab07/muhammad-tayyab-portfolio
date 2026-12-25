@@ -9,7 +9,7 @@ export function getStaticPaths(){
   return projects.map((project,i)=>({params:{slug:project.slug},props:{project,next:projects[(i+1)%projects.length]}}))
 }
 const {project,next} = Astro.props;
-const note = notes.find(item => item.project === project.slug);
+const relatedNotes = notes.filter(item => item.project === project.slug);
 ---
 <Layout project={project}>
   <article class="wrap case">
@@ -25,7 +25,7 @@ const note = notes.find(item => item.project === project.slug);
       {project.flow.map(step => <li>{step}</li>)}
     </ol>
     <p>{project.detail}</p>
-    {note && <a class="textlink related" href={'/notes/'+note.slug+'/'}>{note.title} <ArrowRight size={18}/></a>}
+    {relatedNotes.map(note => <a class="textlink related" href={'/notes/'+note.slug+'/'}>{note.title} <ArrowRight size={18}/></a>)}
     <div class="actions">{project.links.map(([label,repo])=><a href={github+'/'+repo} target="_blank" rel="noopener" class="btn solid">{label} <ArrowUpRight size={18}/></a>)}</div>
     <a class="next textlink" href={'/projects/'+next.slug+'/'}>Next project · {next.name} <ArrowRight size={20}/></a>
   </article>

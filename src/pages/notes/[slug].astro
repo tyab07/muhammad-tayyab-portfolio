@@ -1,4 +1,5 @@
 ---
+import PrecisionDemo from '../../components/PrecisionDemo.astro';
 import Layout from '../../components/Layout.astro';
 import { notes } from '../../notes';
 import { projects } from '../../data';
@@ -6,6 +7,7 @@ export function getStaticPaths() {
   return notes.map(note => ({params: {slug: note.slug}, props: {note}}));
 }
 const { note } = Astro.props;
+const published = new Date(note.published).toLocaleDateString('en-GB', {dateStyle:'long',timeZone:'UTC'});
 const project = projects.find(item => item.slug === note.project)!;
 ---
 <Layout note={note}>
@@ -14,10 +16,20 @@ const project = projects.find(item => item.slug === note.project)!;
     <div class="eyebrow">{project.category} · <a href="/#about" rel="author">Muhammad Tayyab</a></div>
     <h1>{note.title}</h1>
     <p class="abstract">{note.description}</p>
-    {note.sections.map(([heading,...paragraphs]) => <section>
+    <time datetime={note.published}>{published}</time>
+    {note.sections.map(([heading,...paragraphs],index) => <section>
       <h2>{heading}</h2>
       {paragraphs.map(paragraph => <p>{paragraph}</p>)}
+      {note.slug === 'undersampling-before-train-test-split' && index === 1 && <PrecisionDemo/>}
     </section>)}
+    {note.sources && <section>
+      <h2>Source code on GitHub</h2>
+      {note.sources.map(([label,url]) => <a class="textlink related" href={url}>{label} ↗</a>)}
+    </section>}
     <a class="textlink related" href={'/projects/'+project.slug+'/'}>Explore {project.name} →</a>
   </article>
 </Layout>
+<style>
+  time{display:block;margin-top:1.25rem;color:var(--muted);font:500 14px var(--mono)}
+  .related{max-width:100%;overflow-wrap:anywhere}
+</style>

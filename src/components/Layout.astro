@@ -38,7 +38,7 @@ const schema = {
     primaryImageOfPage: {'@type':'ImageObject',contentUrl:image,name:'Muhammad Tayyab, Backend & AI Engineer in Faisalabad, Pakistan'}
   } : {
     '@type':'TechArticle', author, headline:note?.title ?? project.name,
-    mainEntityOfPage:canonical,
+    mainEntityOfPage:canonical, datePublished:note?.published,
     about:project ? project.links.map(([label,repo]: string[]) => ({
       '@type':'SoftwareSourceCode', name:project.name+' · '+label, codeRepository:github+'/'+repo
     })) : undefined

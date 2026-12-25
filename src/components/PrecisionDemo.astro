@@ -1,0 +1,37 @@
+<figure>
+  <figcaption>Try a different mix of 1,000 examples</figcaption>
+  <label for="mix">Positive examples <strong id="share">10%</strong></label>
+  <input type="range" min="1" max="99" value="10" id="mix" aria-valuetext="10 percent positive" />
+  <div class="bargraph" aria-hidden="true"><i></i></div>
+  <output for="mix">80 true positives + 90 false positives → 47.1% precision</output>
+  <small>Fixed true positive rate of 80% and false positive rate of 10%.</small>
+</figure>
+<script>
+  const slider = document.querySelector<HTMLInputElement>('#mix');
+  if (slider) {
+    const figure = slider.closest('figure')!;
+    function update() {
+      const share = Number(slider!.value);
+      const correct = 8 * share;
+      const incorrect = 100 - share;
+      const precision = (100 * correct / (correct + incorrect)).toFixed(1);
+      figure.querySelector('#share')!.textContent = share + '%';
+      slider!.setAttribute('aria-valuetext', share + ' percent positive');
+      figure.querySelector('i')!.style.width = precision + '%';
+      figure.querySelector('output')!.textContent =
+        `${correct} true positives + ${incorrect} false ${incorrect === 1 ? 'positive' : 'positives'} → ${precision}% precision`;
+    }
+    slider.addEventListener('input', update);
+    update();
+  }
+</script>
+<style>
+  figure{margin:32px 0;padding:clamp(18px,4vw,32px);border:1px solid var(--line);border-radius:16px;display:grid;gap:16px}
+  figcaption{font-weight:650;font-size:20px}
+  strong{float:right}
+  input{width:100%;margin:0;accent-color:var(--accent);cursor:pointer}
+  .bargraph{background:var(--line);border-radius:8px;overflow:hidden}
+  i{display:block;background:var(--accent);height:14px;width:47.1%}
+  output{font:500 15px/1.6 var(--mono)}
+  small{color:var(--muted);line-height:1.5}
+</style>
